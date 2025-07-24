@@ -132,11 +132,13 @@ export class Service {
         }
     }
 
-    getFilePreview(fileId) {
-        return this.bucket.getFilePreview(conf.appwriteBucketId, fileId);
+    // RENAMED and CHANGED from getFilePreview to getFile for direct file view
+    getFile(fileId) {
+        return this.bucket.getFileView(conf.appwriteBucketId, fileId);
     }
 }
 
 const service = new Service();
 export default service;
+
 
