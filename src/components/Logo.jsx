@@ -1,5 +1,5 @@
 import React from 'react'
-import appLogo from '../assets/my-logo-removebg-preview.png';
+import appLogo from '../assets/my-logo.png';
 
 // Add 'className' to the destructuring, and give it a default empty string
 function Logo({ width = '100px', className = '' }) {
