@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Button, Input, RTE, Select } from "..";
-import appwriteService from "../../appwrite/config";
+import appwriteService from "../../appwrite/config"; // Make sure path is correct
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
@@ -23,15 +23,15 @@ export default function PostForm({ post }) {
     const submit = async (data) => {
         console.log("🔵 Submitting Post with Data:", data);
         console.log("🟡 User Data in submit:", userData);
-    
+
         if (!userData) {
             console.error("❌ User is not logged in! Cannot create post.");
             return;
         }
-    
+
         try {
             let fileId = post?.featuredImage; // Keep existing image if updating
-            
+
             if (data.image && data.image[0]) {
                 const file = await appwriteService.uploadFile(data.image[0]);
                 if (file) {
@@ -41,20 +41,20 @@ export default function PostForm({ post }) {
                     }
                 }
             }
-    
+
             const postData = {
                 ...data,
                 featuredImage: fileId,
-                userID: userData.$id,  // ✅ Ensure correct field name
+                userID: userData.$id,
             };
-    
+
             let dbPost;
             if (post) {
                 dbPost = await appwriteService.updatePost(post.$id, postData);
             } else {
                 dbPost = await appwriteService.createPost(postData);
             }
-    
+
             if (dbPost) {
                 navigate(`/post/${dbPost.$id}`);
             }
@@ -114,7 +114,7 @@ export default function PostForm({ post }) {
                 {post?.featuredImage && (
                     <div className="w-full mb-4">
                         <img
-                            src={appwriteService.getFilePreview(post.featuredImage)}
+                            src={appwriteService.getFile(post.featuredImage)} // <<<--- CHANGE IS HERE!
                             alt={post.title}
                             className="rounded-lg"
                         />
