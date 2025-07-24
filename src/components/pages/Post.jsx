@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import appwriteService from "../../appwrite/config";
 import { Button, Container } from "../../components";
-import parse from "html-react-parser";
+import parse from "html-react-parser"; // Make sure you have this installed: npm install html-react-parser
 import { useSelector } from "react-redux";
 
 export default function Post() {
@@ -12,7 +12,8 @@ export default function Post() {
 
     const userData = useSelector((state) => state.auth.userData);
 
-    const isAuthor = post && userData ? post.userId === userData.$id : false;
+    // FIX 1: Change post.userId to post.userID
+    const isAuthor = post && userData ? post.userID === userData.$id : false;
 
     useEffect(() => {
         if (slug) {
@@ -23,24 +24,40 @@ export default function Post() {
         } else navigate("/");
     }, [slug, navigate]);
 
-    const deletePost = () => {
-        appwriteService.deletePost(post.$id).then((status) => {
+    // FIX 2: Mark as async and await calls, add try...catch
+    const deletePost = async () => {
+        try {
+            const status = await appwriteService.deletePost(post.$id);
+
             if (status) {
-                appwriteService.deleteFile(post.featuredImage);
+                // Only attempt to delete the file if the post was successfully deleted
+                // And only if there was a featured image for this post
+                if (post.featuredImage) {
+                    await appwriteService.deleteFile(post.featuredImage);
+                }
                 navigate("/");
+            } else {
+                console.error("❌ Failed to delete post from database.");
+                // alert("Failed to delete post. Please try again."); // Optional user feedback
             }
-        });
+        } catch (error) {
+            console.error("❌ Error during post deletion:", error);
+            // alert("An error occurred while deleting the post."); // Optional user feedback
+        }
     };
 
     return post ? (
         <div className="py-8">
             <Container>
                 <div className="w-full flex justify-center mb-4 relative border rounded-xl p-2">
-                    <img
-                        src={appwriteService.getFile(post.featuredImage)}
-                        alt={post.title}
-                        className="rounded-xl"
-                    />
+                    {/* FIX 3: Conditionally render image */}
+                    {post.featuredImage && (
+                        <img
+                            src={appwriteService.getFile(post.featuredImage)}
+                            alt={post.title}
+                            className="rounded-xl"
+                        />
+                    )}
 
                     {isAuthor && (
                         <div className="absolute right-6 top-6">
@@ -60,7 +77,7 @@ export default function Post() {
                 </div>
                 <div className="browser-css">
                     {parse(post.content)}
-                    </div>
+                </div>
             </Container>
         </div>
     ) : null;
