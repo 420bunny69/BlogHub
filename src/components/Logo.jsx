@@ -1,10 +1,13 @@
 import React from 'react'
 import appLogo from '../assets/my-logo.jpeg';
-function Logo({width = '100px'}) {
+
+// Add 'className' to the destructuring, and give it a default empty string
+function Logo({ width = '100px', className = '' }) {
   return (
-    <div className={`logo-container ${className}`}> {/* Add a container div for potential styling */}
+    // Now 'className' is defined and can be used
+    <div className={`logo-container ${className}`}>
       <img src={appLogo} alt="Your App Logo" style={{ width: width }} className="h-full object-contain" />
-      {/* Or if you want to use className for sizing: */}
+      {/* The commented-out line below is also fine if you want to pass sizing classes from parent */}
       {/* <img src={appLogo} alt="Your App Logo" className={`h-full object-contain ${className}`} /> */}
     </div>
   )
