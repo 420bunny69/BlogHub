@@ -1,23 +1,22 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import Logo from '../Logo' // Ensure this path is correct
+import Logo from '../Logo' 
 
 function Footer() {
     return (
-        // Changed section background and border for minimalist look
-        <section className="relative overflow-hidden py-10 md:py-12 lg:py-16 bg-gray-900 text-gray-300"> {/* Darker background, generous padding */}
-            {/* Optional subtle border top: border-t border-gray-700 */}
-            
-            <div className="relative z-10 mx-auto max-w-7xl px-4">
+       
+        <section className="relative overflow-hidden py-10 md:py-12 lg:py-16 bg-gray-900 text-gray-300">
+            {}
+            <div className="relative z-10 w-full px-4">
                 <div className="-m-6 flex flex-wrap">
-                    {/* Left Column: Logo and Copyright */}
-                    <div className="w-full p-6 md:w-1/2 lg:w-4/12"> {/* Adjusted width for logo column */}
+                    {}
+                    <div className="w-full p-6 md:w-1/2 lg:w-4/12">
                         <div className="flex h-full flex-col justify-between">
-                            <div className="mb-6 inline-flex items-center"> {/* More mb for logo */}
-                                <Logo width="80px" /> {/* Adjust logo size for footer if needed */}
+                            <div className="mb-6 inline-flex items-center">
+                                <Logo width="80px" />
                             </div>
                             <div>
-                                <p className="text-sm text-gray-500"> {/* Subtler copyright text */}
+                                <p className="text-sm text-gray-500">
                                     &copy; Copyright {new Date().getFullYear()}. All Rights Reserved by MyBlog.
                                 </p>
                             </div>
@@ -27,13 +26,13 @@ function Footer() {
                     {/* Company Column */}
                     <div className="w-full p-6 md:w-1/2 lg:w-2/12">
                         <div className="h-full">
-                            <h3 className="tracking-px mb-6 text-sm font-semibold uppercase text-gray-100"> {/* Stronger heading, lighter color */}
+                            <h3 className="tracking-px mb-6 text-sm font-semibold uppercase text-gray-100">
                                 Company
                             </h3>
                             <ul>
-                                <li className="mb-3"> {/* Slightly less mb for list items */}
+                                <li className="mb-3">
                                     <Link
-                                        className="text-base font-normal text-gray-400 hover:text-white transition-colors duration-200" // Muted text, subtle hover
+                                        className="text-base font-normal text-gray-400 hover:text-white transition-colors duration-200"
                                         to="/"
                                     >
                                         Features
@@ -111,7 +110,7 @@ function Footer() {
                     </div>
 
                     {/* Legals Column */}
-                    <div className="w-full p-6 md:w-1/2 lg:w-2/12"> {/* Adjusted width to balance columns */}
+                    <div className="w-full p-6 md:w-1/2 lg:w-2/12">
                         <div className="h-full">
                             <h3 className="tracking-px mb-6 text-sm font-semibold uppercase text-gray-100">
                                 Legals
