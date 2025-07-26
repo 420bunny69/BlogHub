@@ -1,7 +1,9 @@
+
+
 import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Button, Input, RTE, Select } from "..";
-import appwriteService from "../../appwrite/config"; // Make sure path is correct
+import appwriteService from "../../appwrite/config"; 
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
@@ -30,7 +32,7 @@ export default function PostForm({ post }) {
         }
 
         try {
-            let fileId = post?.featuredImage; // Keep existing image if updating
+            let fileId = post?.featuredImage; 
 
             if (data.image && data.image[0]) {
                 const file = await appwriteService.uploadFile(data.image[0]);
@@ -46,6 +48,9 @@ export default function PostForm({ post }) {
                 ...data,
                 featuredImage: fileId,
                 userID: userData.$id,
+                
+                authorName: userData.name || userData.email,
+                
             };
 
             let dbPost;
@@ -114,7 +119,7 @@ export default function PostForm({ post }) {
                 {post?.featuredImage && (
                     <div className="w-full mb-4">
                         <img
-                            src={appwriteService.getFile(post.featuredImage)} // <<<--- CHANGE IS HERE!
+                            src={appwriteService.getFile(post.featuredImage)}
                             alt={post.title}
                             className="rounded-lg"
                         />
