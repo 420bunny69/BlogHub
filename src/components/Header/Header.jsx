@@ -1,71 +1,80 @@
 import React from 'react'
-import {Container, Logo, LogoutBtn} from '../index'
+import {Container, Logo, LogoutBtn} from '../index' // Assuming Logo and LogoutBtn are correctly imported from index.js
 import { Link } from 'react-router-dom'
 import {useSelector} from 'react-redux'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom' // Still useful for LogoutBtn or specific scenarios
 
 function Header() {
   const authStatus = useSelector((state) => state.auth.status)
-  const navigate = useNavigate()
+  const navigate = useNavigate() // Keep navigate for programmatic navigation if needed elsewhere, like LogoutBtn
 
   const navItems = [
     {
       name: 'Home',
       slug: "/",
       active: true
-    }, 
+    },
     {
       name: "Login",
       slug: "/login",
       active: !authStatus,
-  },
-  {
+    },
+    {
       name: "Signup",
       slug: "/signup",
       active: !authStatus,
-  },
-  {
+    },
+    {
       name: "All Posts",
       slug: "/all-posts",
       active: authStatus,
-  },
-  {
+    },
+    {
       name: "Add Post",
       slug: "/add-post",
       active: authStatus,
-  },
+    },
   ]
 
 
   return (
-    <header className='py-3 shadow bg-gray-500'>
+    // Updated header classes for minimalist style
+    <header className='py-4 bg-white border-b border-gray-100 shadow-sm'> {/* Lighter background, subtle border and shadow */}
       <Container>
-        <nav className='flex'>
-          <div className='mr-4'>
+        {/* Adjusted flex for better alignment */}
+        <nav className='flex items-center justify-between'>
+          <div className='flex items-center'> {/* Container for Logo and optional site title */}
             <Link to='/'>
-              <Logo width='70px'   />
-
-              </Link>
+              {/* Added className to Logo for more control over its size and spacing */}
+              <Logo width='40px' className="mr-2" /> {/* Smaller logo for minimalist, added right margin */}
+              {/* Optional: Add your site title text here */}
+              <span className="text-xl font-semibold text-gray-800">MyBlog</span>
+            </Link>
           </div>
-          <ul className='flex ml-auto'>
-            {navItems.map((item) => 
+          {/* Used space-x for consistent spacing between nav items */}
+          <ul className='flex items-center space-x-4'>
+            {navItems.map((item) =>
             item.active ? (
               <li key={item.name}>
-                <button
-                onClick={() => navigate(item.slug)}
-                className='inline-bock px-6 py-2 duration-200 hover:bg-blue-100 rounded-full'
-                >{item.name}</button>
+                {/* Changed button to Link for proper navigation, updated styling for minimalist look */}
+                <Link
+                  to={item.slug}
+                  className='text-gray-600 hover:text-gray-900 font-medium transition-colors duration-200 px-3 py-2 rounded-md' // Adjusted padding and hover
+                >
+                  {item.name}
+                </Link>
               </li>
             ) : null
             )}
             {authStatus && (
               <li>
-                <LogoutBtn />
+                {/* Ensure LogoutBtn also has appropriate styling */}
+                <LogoutBtn className="text-gray-600 hover:text-gray-900 font-medium transition-colors duration-200 px-3 py-2 rounded-md" />
               </li>
             )}
           </ul>
         </nav>
-        </Container>
+      </Container>
     </header>
   )
 }
