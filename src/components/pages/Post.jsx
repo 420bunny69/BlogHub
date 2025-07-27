@@ -43,15 +43,15 @@ export default function Post() {
     return post ? (
         <div className="py-8">
             <Container>
-                <div className="flex flex-wrap -mx-4">
+                <div className="flex flex-wrap md:flex-nowrap -mx-4">
 
-                    <div className="w-full md:w-1/3 lg:w-1/4 px-4 mb-8 md:mb-0">
+                    <div className="w-full sm:w-1/3 lg:w-1/4 px-4 mb-8 sm:mb-0">
                         {post.featuredImage && (
                             <div className="mb-4">
                                 <img
                                     src={appwriteService.getFile(post.featuredImage)}
                                     alt={post.title}
-                                    className="w-full rounded-lg object-cover h-56 md:h-64 lg:h-72"
+                                    className="w-full rounded-lg object-cover h-48 sm:h-auto sm:max-h-64"
                                 />
                             </div>
                         )}
@@ -63,7 +63,7 @@ export default function Post() {
                         )}
 
                         {isAuthor && (
-                            <div className="flex flex-wrap gap-2 justify-start">
+                            <div className="flex flex-col sm:flex-row gap-2 justify-start">
                                 <Link to={`/edit-post/${post.$id}`}>
                                     <Button bgColor="bg-green-500">Edit</Button>
                                 </Link>
@@ -74,7 +74,7 @@ export default function Post() {
                         )}
                     </div>
 
-                    <div className="w-full md:w-2/3 lg:w-3/4 px-4">
+                    <div className="w-full sm:w-2/3 lg:w-3/4 px-4">
                         <h1 className="text-3xl font-bold text-gray-800 mb-6">
                             {post.title}
                         </h1>
