@@ -18,7 +18,7 @@ function Signup() {
             const userData = await authService.createAccount(data)
             if (userData) {
                 const currentUserData = await authService.getCurrentUser()
-                if(currentUserData) dispatch(login({userData: currentUserData})); // Dispatch with payload object
+                if(currentUserData) dispatch(login({userData: currentUserData}));
                 navigate("/")
             }
         } catch (error) {
@@ -62,8 +62,9 @@ function Signup() {
                             {...register("email", {
                                 required: true,
                                 validate: {
+                                    // Re-typed regex to ensure no hidden characters or parsing issues
                                     matchPatern: (value) => /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
-                                    "Email address must be a valid address",
+                                        "Email address must be a valid address",
                                 }
                             })}
                         />
@@ -83,11 +84,6 @@ function Signup() {
             </div>
         </div>
     )
-}
-
-export default Signup
-    </div>
-  )
 }
 
 export default Signup
