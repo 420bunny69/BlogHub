@@ -1,8 +1,8 @@
-
+// src/components/PostForm.jsx - Refined JSX
 
 import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { Button, Input, RTE, Select } from "..";
+import { Button, Input, RTE, Select } from ".."; 
 import appwriteService from "../../appwrite/config"; 
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -20,19 +20,15 @@ export default function PostForm({ post }) {
     const navigate = useNavigate();
     const userData = useSelector((state) => state.auth.userData);
 
-    console.log("🟢 Redux User Data in PostForm:", userData);
-
     const submit = async (data) => {
-        console.log("🔵 Submitting Post with Data:", data);
-        console.log("🟡 User Data in submit:", userData);
-
         if (!userData) {
-            console.error("❌ User is not logged in! Cannot create post.");
+            console.error("User is not logged in! Cannot create post. Redirecting to login.");
+            navigate('/login');
             return;
         }
 
         try {
-            let fileId = post?.featuredImage; 
+            let fileId = post?.featuredImage;
 
             if (data.image && data.image[0]) {
                 const file = await appwriteService.uploadFile(data.image[0]);
@@ -41,6 +37,10 @@ export default function PostForm({ post }) {
                     if (post?.featuredImage) {
                         await appwriteService.deleteFile(post.featuredImage);
                     }
+                } else {
+                    console.error("Image upload failed.");
+                    alert("Image upload failed. Please try again.");
+                    return;
                 }
             }
 
@@ -48,9 +48,7 @@ export default function PostForm({ post }) {
                 ...data,
                 featuredImage: fileId,
                 userID: userData.$id,
-                
                 authorName: userData.name || userData.email,
-                
             };
 
             let dbPost;
@@ -62,9 +60,13 @@ export default function PostForm({ post }) {
 
             if (dbPost) {
                 navigate(`/post/${dbPost.$id}`);
+            } else {
+                console.error("Post creation/update failed (no dbPost returned).");
+                alert("Post creation failed. Please try again.");
             }
         } catch (error) {
-            console.error("❌ Error creating/updating post:", error);
+            console.error("Error creating/updating post:", error);
+            alert(`Error: ${error.message || "Failed to create/update post."}`);
         }
     };
 
@@ -89,8 +91,10 @@ export default function PostForm({ post }) {
     }, [watch, slugTransform, setValue]);
 
     return (
-        <form onSubmit={handleSubmit(submit)} className="flex flex-wrap">
-            <div className="w-2/3 px-2">
+        
+        <form onSubmit={handleSubmit(submit)} className="flex flex-wrap -mx-2">
+           
+            <div className="w-full md:w-2/3 px-2 mb-4 md:mb-0"> 
                 <Input
                     label="Title :"
                     placeholder="Title"
@@ -108,7 +112,9 @@ export default function PostForm({ post }) {
                 />
                 <RTE label="Content :" name="content" control={control} defaultValue={getValues("content")} />
             </div>
-            <div className="w-1/3 px-2">
+
+            
+            <div className="w-full md:w-1/3 px-2">
                 <Input
                     label="Featured Image :"
                     type="file"
@@ -121,7 +127,7 @@ export default function PostForm({ post }) {
                         <img
                             src={appwriteService.getFile(post.featuredImage)}
                             alt={post.title}
-                            className="rounded-lg"
+                            className="rounded-lg w-full h-auto object-contain"
                         />
                     </div>
                 )}
