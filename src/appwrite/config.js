@@ -1,6 +1,8 @@
 import conf from '../conf/conf.js';
 import { Client, ID, Databases, Storage, Query } from "appwrite";
+
 const followsCollectionId = '688e423e003011b5842c';
+
 export class Service {
     client = new Client();
     databases;
@@ -17,27 +19,14 @@ export class Service {
 
     async createPost({ title, slug, content, featuredImage, status, userID, authorName }) {
         try {
-            if (!userID) {
-                throw new Error("ERROR: userID is required to create a post.");
-            }
-
+            if (!userID) throw new Error("userID is required to create a post.");
             const newDocumentId = ID.unique();
-
             const response = await this.databases.createDocument(
                 conf.appwriteDatabaseId,
                 conf.appwriteCollectionId,
                 newDocumentId,
-                {
-                    title,
-                    slug,
-                    content,
-                    featuredImage,
-                    status,
-                    userID,
-                    authorName,
-                }
+                { title, slug, content, featuredImage, status, userID, authorName }
             );
-
             return response;
         } catch (error) {
             console.error("Appwrite service :: createPost :: error", error);
@@ -47,14 +36,12 @@ export class Service {
 
     async updatePost(slug, { title, content, featuredImage, status }) {
         try {
-            const response = await this.databases.updateDocument(
+            return await this.databases.updateDocument(
                 conf.appwriteDatabaseId,
                 conf.appwriteCollectionId,
                 slug,
                 { title, content, featuredImage, status }
             );
-
-            return response;
         } catch (error) {
             console.error("Appwrite service :: updatePost :: error", error);
             throw error;
@@ -103,12 +90,11 @@ export class Service {
 
     async uploadFile(file) {
         try {
-            const response = await this.bucket.createFile(
+            return await this.bucket.createFile(
                 conf.appwriteBucketId,
                 ID.unique(),
                 file
             );
-            return response;
         } catch (error) {
             console.error("Appwrite service :: uploadFile :: error", error);
             return false;
@@ -128,17 +114,14 @@ export class Service {
     getFile(fileId) {
         return this.bucket.getFileView(conf.appwriteBucketId, fileId);
     }
-}
-async followUser(followerId, followingId) {
+
+    async followUser(followerId, followingId) {
         try {
             return await this.databases.createDocument(
                 conf.appwriteDatabaseId,
                 followsCollectionId,
                 ID.unique(),
-                {
-                    followerId,
-                    followingId,
-                }
+                { followerId, followingId }
             );
         } catch (error) {
             console.error("Appwrite service :: followUser :: error", error);
@@ -177,7 +160,7 @@ async followUser(followerId, followingId) {
                 [
                     Query.equal("followerId", followerId),
                     Query.equal("followingId", followingId),
-                    Query.limit(1) // Only need to find one document to confirm
+                    Query.limit(1)
                 ]
             );
             return response.total > 0;
@@ -186,7 +169,10 @@ async followUser(followerId, followingId) {
             return false;
         }
     }
+}
+
 const service = new Service();
 export default service;
+
 
 
