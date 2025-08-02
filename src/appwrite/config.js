@@ -129,7 +129,7 @@ export class Service {
         return this.bucket.getFileView(conf.appwriteBucketId, fileId);
     }
 }
-async followUser(followerId, followingId) {
+async followUser(followerId, followingId)=> {
         try {
             return await this.databases.createDocument(
                 conf.appwriteDatabaseId,
