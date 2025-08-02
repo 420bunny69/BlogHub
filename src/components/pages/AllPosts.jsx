@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Container, PostCard } from '../../components';
 import appwriteService from "../../appwrite/config";
 import { Query } from "appwrite";
+import { useSelector } from "react-redux";
 
 function AllPosts() {
     const [posts, setPosts] = useState([]);
@@ -11,12 +12,21 @@ function AllPosts() {
     const postsPerPage = 9;
 
     const loader = useRef(null);
+    const userData = useSelector(state => state.auth.userData);
 
     const fetchPosts = useCallback(async (pageNum) => {
+        if (!userData) {
+            setLoading(false);
+            setPosts([]);
+            setHasMore(false);
+            return;
+        }
+
         setLoading(true);
         try {
             const queries = [
                 Query.equal("status", "active"),
+                Query.equal("userID", userData.$id),
                 Query.orderDesc("$createdAt"),
                 Query.limit(postsPerPage),
                 Query.offset((pageNum - 1) * postsPerPage)
@@ -44,7 +54,7 @@ function AllPosts() {
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [userData]);
 
     useEffect(() => {
         fetchPosts(1);
@@ -81,6 +91,14 @@ function AllPosts() {
         }
     }, [page, fetchPosts]);
 
+    if (!userData) {
+        return (
+            <div className="w-full text-center py-8 text-gray-600">
+                <p>Login to view your posts.</p>
+            </div>
+        );
+    }
+
     return (
         <div className='w-full py-8'>
             <Container fluid>
@@ -92,7 +110,7 @@ function AllPosts() {
                             </div>
                         ))
                     ) : (
-                        !loading && <div className="w-full text-center py-8 text-gray-600">No posts found.</div>
+                        !loading && <div className="w-full text-center py-8 text-gray-600">You have no posts yet.</div>
                     )}
                 </div>
 
