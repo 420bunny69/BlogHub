@@ -1,6 +1,6 @@
 import conf from '../conf/conf.js';
 import { Client, ID, Databases, Storage, Query } from "appwrite";
-
+const followsCollectionId = '688e423e003011b5842c';
 export class Service {
     client = new Client();
     databases;
@@ -129,7 +129,63 @@ export class Service {
         return this.bucket.getFileView(conf.appwriteBucketId, fileId);
     }
 }
+async followUser(followerId, followingId) {
+        try {
+            return await this.databases.createDocument(
+                conf.appwriteDatabaseId,
+                followsCollectionId,
+                ID.unique(),
+                {
+                    followerId,
+                    followingId,
+                }
+            );
+        } catch (error) {
+            console.error("Appwrite service :: followUser :: error", error);
+            throw error;
+        }
+    }
 
+    async unfollowUser(followerId, followingId) {
+        try {
+            const followDocument = await this.databases.listDocuments(
+                conf.appwriteDatabaseId,
+                followsCollectionId,
+                [
+                    Query.equal("followerId", followerId),
+                    Query.equal("followingId", followingId),
+                ]
+            );
+            if (followDocument.documents.length > 0) {
+                return await this.databases.deleteDocument(
+                    conf.appwriteDatabaseId,
+                    followsCollectionId,
+                    followDocument.documents[0].$id
+                );
+            }
+        } catch (error) {
+            console.error("Appwrite service :: unfollowUser :: error", error);
+            return false;
+        }
+    }
+
+    async isFollowing(followerId, followingId) {
+        try {
+            const response = await this.databases.listDocuments(
+                conf.appwriteDatabaseId,
+                followsCollectionId,
+                [
+                    Query.equal("followerId", followerId),
+                    Query.equal("followingId", followingId),
+                    Query.limit(1) // Only need to find one document to confirm
+                ]
+            );
+            return response.total > 0;
+        } catch (error) {
+            console.error("Appwrite service :: isFollowing :: error", error);
+            return false;
+        }
+    }
 const service = new Service();
 export default service;
 
