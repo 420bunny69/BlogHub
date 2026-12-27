@@ -34,7 +34,7 @@
 
 ## 🧪 Test-Driven Development
 
-This project was built using **TDD methodology** from the ground up Unit tests ensure the reliability and maintainability of core components:
+This project was built using **TDD methodology** from the ground up. Unit tests ensure the reliability and maintainability of core components:
 
 - ✅ Post creation/editing logic
 - ✅ Routing and navigation
